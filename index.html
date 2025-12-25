@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noel cho Linh 🎄</title>
+
+<style>
+body{
+  margin:0; min-height:100vh; overflow:hidden;
+  background:#000;
+  font-family:monospace;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* ❄💖⭐ rơi */
+.fall{
+  position:fixed;
+  top:-20px;
+  pointer-events:none;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(120vh)}
+}
+
+/* ⭐ rơi chéo */
+.starFall{
+  position:fixed;
+  top:-20px;
+  animation:starFly linear forwards;
+}
+@keyframes starFly{
+  to{
+    transform:translate(120vw,120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* 🎄 */
+.tree{
+  font-size:34px;
+  line-height:1.1;
+  position:relative;
+  margin-top:20px;
+}
+.starTop{
+  color:gold;
+  text-shadow:0 0 25px gold;
+}
+.light{
+  animation:blink 1.4s infinite alternate;
+}
+@keyframes blink{
+  0%{color:red}
+  50%{color:hotpink}
+  100%{color:cyan}
+}
+
+/* 🎁 */
+.gifts{
+  margin-top:12px;
+  font-size:38px;
+  display:flex;
+  gap:14px;
+}
+.gift{
+  cursor:pointer;
+  filter:drop-shadow(0 0 8px gold);
+}
+
+/* ✍️ */
+input{
+  margin-top:14px;
+  padding:12px 22px;
+  border-radius:30px;
+  border:none;
+  font-size:18px;
+}
+button{
+  margin-top:12px;
+  padding:14px 34px;
+  border-radius:40px;
+  border:none;
+  font-size:18px;
+  background:linear-gradient(135deg,#ff5fa2,#ff85c2);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 0 30px hotpink;
+}
+
+/* 💬 */
+#msg,#sub,#error{display:none;}
+#msg{
+  margin-top:18px;
+  font-size:32px;
+  color:#ffb6d9;
+  text-shadow:0 0 20px pink;
+}
+#sub{
+  margin-top:6px;
+  font-size:20px;
+}
+#error{color:#888}
+
+/* 💖 tim nổ */
+.heartBurst{
+  position:fixed;
+  font-size:22px;
+  animation:burst 2.2s ease-out forwards;
+}
+@keyframes burst{
+  from{transform:scale(0.3);opacity:1}
+  to{
+    transform:translate(
+      calc(-150px + 300px * var(--x)),
+      calc(-150px + 300px * var(--y))
+    ) scale(1.2);
+    opacity:0;
+  }
+}
+
+/* ✨ chữ bay từ hộp quà */
+.popWord{
+  position:fixed;
+  font-size:26px;
+  color:#fff;
+  text-shadow:0 0 10px pink;
+  animation:pop 2.5s ease-out forwards;
+}
+@keyframes pop{
+  from{transform:translateY(0) scale(0.8);opacity:1}
+  to{transform:translateY(-120px) rotate(12deg) scale(1.2);opacity:0}
+}
+
+/* 🎅 Noel quanh cây */
+.noel{
+  position:absolute;
+  font-size:42px;
+}
+.n1{left:-80px; bottom:40px}
+.n2{right:-80px; bottom:40px}
+.n3{left:-120px; top:60px}
+.n4{right:-120px; top:60px}
+</style>
+</head>
+
+<body>
+
+<script>
+/* ❄💖⭐ nền */
+const icons=["❄","💖","⭐"];
+for(let i=0;i<260;i++){
+  const f=document.createElement("div");
+  f.className="fall";
+  f.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.fontSize=14+Math.random()*22+"px";
+  f.style.opacity=Math.random();
+  f.style.animationDuration=3+Math.random()*6+"s";
+  document.body.appendChild(f);
+}
+</script>
+
+<!-- 🎄 -->
+<div style="position:relative">
+  <div class="tree">
+    <span class="starTop">⭐</span><br>
+    <span class="light">***</span><br>
+    <span class="light">*****</span><br>
+    <span class="light">*******</span><br>
+    <span class="light">*********</span><br>
+    <span class="light">***********</span><br>
+    <span class="light">*************</span><br>
+    <span class="light">***************</span><br>
+    <span class="light">*****************</span><br>
+    |||<br>|||
+  </div>
+
+  <!-- 🎅 quanh cây -->
+  <div class="noel n1">🎅</div>
+  <div class="noel n2">⛄</div>
+  <div class="noel n3">🦌</div>
+  <div class="noel n4">🛷</div>
+</div>
+
+<!-- 🎁 -->
+<div class="gifts">
+  <span class="gift" onclick="spawnWord(event)">🎁</span>
+  <span class="gift" onclick="spawnWord(event)">🎁</span>
+  <span class="gift" onclick="spawnWord(event)">🎁</span>
+  <span class="gift" onclick="spawnWord(event)">🎁</span>
+  <span class="gift" onclick="spawnWord(event)">🎁</span>
+</div>
+
+<input id="nameInput" placeholder="Nhập tên Linh 💕">
+<button onclick="openGift()">🎶 MỞ QUÀ NOEL 🎶</button>
+
+<div id="msg">🎄 Mery chít mợt Linh 🎄</div>
+<div id="sub">Nhớ bánh Creampie Velvet của anh đấy nhé =]]]</div>
+<div id="error">🙈 Chưa đúng tên rồi…</div>
+
+<audio id="music" src="jingle-bells.mp3"></audio>
+
+<script>
+const words=["Chúc","Em","Giáng","Sinh","An Lành"];
+
+function spawnWord(e){
+  const rect=e.target.getBoundingClientRect();
+  const w=document.createElement("div");
+  w.className="popWord";
+  w.textContent=words[Math.floor(Math.random()*words.length)];
+  w.style.left=rect.left+rect.width/2+"px";
+  w.style.top=rect.top+"px";
+  document.body.appendChild(w);
+  setTimeout(()=>w.remove(),2500);
+}
+
+function openGift(){
+  const name=document.getElementById("nameInput").value.trim().toLowerCase();
+  if(name==="linh"){
+    document.getElementById("error").style.display="none";
+    document.getElementById("msg").style.display="block";
+    document.getElementById("sub").style.display="block";
+    document.getElementById("music").play();
+
+    /* 💖 nổ tim */
+    for(let i=0;i<50;i++){
+      const h=document.createElement("div");
+      h.className="heartBurst";
+      h.innerHTML="💖";
+      h.style.left="50%";
+      h.style.top="50%";
+      h.style.setProperty("--x",Math.random());
+      h.style.setProperty("--y",Math.random());
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),2200);
+    }
+
+    /* ⭐ sao rơi chéo */
+    for(let i=0;i<20;i++){
+      const s=document.createElement("div");
+      s.className="starFall";
+      s.innerHTML="⭐";
+      s.style.left=Math.random()*-50+"px";
+      s.style.fontSize=16+Math.random()*18+"px";
+      s.style.animationDuration=2+Math.random()*2+"s";
+      document.body.appendChild(s);
+      setTimeout(()=>s.remove(),3000);
+    }
+
+  }else{
+    document.getElementById("error").style.display="block";
+  }
+}
+</script>
+
+</body>
+</html>
